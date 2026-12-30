@@ -1,0 +1,6 @@
+{
+  "name": "Shree Ganesh Mobile Showroom",
+  "description": "Premium smartphone showroom in Tharad, Gujarat featuring Apple iPhone, Samsung, Vivo, OPPO, Realme, Redmi, OnePlus, accessories, repair services, EMI finance, and owner admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

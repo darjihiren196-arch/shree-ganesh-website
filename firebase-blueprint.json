@@ -1,0 +1,166 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Smartphone catalog item displayed at Shree Ganesh Mobile Showroom.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandId": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "brandName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "modelName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "price": { "type": "number" },
+        "ramOptions": { "type": "array" },
+        "storageOptions": { "type": "array" },
+        "colors": { "type": "array" },
+        "display": { "type": "string", "maxLength": 180 },
+        "processor": { "type": "string", "maxLength": 140 },
+        "rearCamera": { "type": "string", "maxLength": 180 },
+        "frontCamera": { "type": "string", "maxLength": 120 },
+        "battery": { "type": "string", "maxLength": 120 },
+        "charging": { "type": "string", "maxLength": 120 },
+        "network": { "type": "string", "enum": ["4G", "5G"] },
+        "os": { "type": "string", "maxLength": 100 },
+        "otherSpecs": { "type": "string", "maxLength": 500 },
+        "availability": { "type": "string", "enum": ["Confirm at Showroom", "In Stock", "Out of Stock", "Coming Soon"] },
+        "isFeatured": { "type": "boolean" },
+        "releaseOrder": { "type": "number" },
+        "cameraLayout": { "type": "string", "enum": ["iphone-pro", "iphone-base", "samsung-ultra", "samsung-s", "samsung-a", "vivo-circle", "oppo-pill", "oppo-circle", "oneplus-circle", "realme-circle", "redmi-square", "generic"] },
+        "bodyColorHex": { "type": "string", "maxLength": 7, "pattern": "^#[0-9a-fA-F]{6}$" },
+        "images": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "brandId", "brandName", "modelName", "ramOptions", "storageOptions", "colors", "display", "processor", "rearCamera", "frontCamera", "battery", "charging", "network", "availability", "isFeatured", "releaseOrder", "cameraLayout", "bodyColorHex", "images", "createdAt", "updatedAt", "updatedBy"]
+    },
+    "Brand": {
+      "title": "Brand",
+      "description": "Smartphone brand shown on the storefront.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "slug": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-z0-9\\-]+$" },
+        "isMain": { "type": "boolean" },
+        "tagline": { "type": "string", "maxLength": 140 },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "slug", "isMain", "tagline", "sortOrder", "updatedAt", "updatedBy"]
+    },
+    "Accessory": {
+      "title": "Accessory",
+      "description": "Mobile accessory catalog item.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "category": { "type": "string", "enum": ["Mobile Covers", "Screen Protectors", "Tempered Glass", "Chargers", "Charging Cables", "Earphones", "Headphones", "Power Banks", "Other Accessories"] },
+        "price": { "type": "number" },
+        "description": { "type": "string", "maxLength": 500 },
+        "availability": { "type": "string", "enum": ["Confirm at Showroom", "In Stock", "Out of Stock", "Coming Soon"] },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "isVerifiedPhoto": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "name", "category", "description", "availability", "imageUrl", "isVerifiedPhoto", "updatedAt", "updatedBy"]
+    },
+    "GalleryPhoto": {
+      "title": "GalleryPhoto",
+      "description": "Showroom gallery photograph.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "caption": { "type": "string", "maxLength": 240 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 600 },
+        "isPrimaryAbout": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "caption", "imageUrl", "isPrimaryAbout", "sortOrder", "updatedAt", "updatedBy"]
+    },
+    "Offer": {
+      "title": "Offer",
+      "description": "Showroom offer added explicitly by the owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "description": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "validUntil": { "type": "string", "maxLength": 60 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["id", "title", "description", "isActive", "updatedAt", "updatedBy"]
+    },
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Public showroom contact information, opening hours, and introduction.",
+      "type": "object",
+      "properties": {
+        "businessName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "ownerName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "address": { "type": "string", "minLength": 1, "maxLength": 240 },
+        "pinCode": { "type": "string", "minLength": 6, "maxLength": 10 },
+        "mobile": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "whatsapp": { "type": "string", "minLength": 10, "maxLength": 15 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "mapsUrl": { "type": "string", "maxLength": 300 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "aboutText": { "type": "string", "maxLength": 1500 },
+        "openingHours": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" },
+        "updatedBy": { "type": "string", "maxLength": 128 }
+      },
+      "required": ["businessName", "ownerName", "address", "pinCode", "mobile", "whatsapp", "email", "mapsUrl", "instagramUrl", "aboutText", "openingHours", "updatedAt", "updatedBy"]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Explicit owner/admin authorization record keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Public smartphone catalog. Admin-only writes."
+    },
+    "/brands/{brandId}": {
+      "schema": { "$ref": "#/entities/Brand" },
+      "description": "Public brand directory. Admin-only writes."
+    },
+    "/accessories/{accessoryId}": {
+      "schema": { "$ref": "#/entities/Accessory" },
+      "description": "Public mobile accessories catalog. Admin-only writes."
+    },
+    "/gallery/{photoId}": {
+      "schema": { "$ref": "#/entities/GalleryPhoto" },
+      "description": "Public showroom photo gallery. Admin-only writes."
+    },
+    "/offers/{offerId}": {
+      "schema": { "$ref": "#/entities/Offer" },
+      "description": "Showroom offers managed exclusively by the owner."
+    },
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Public showroom business configuration (document id: business_info)."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Private owner/admin authorization records."
+    }
+  }
+}
